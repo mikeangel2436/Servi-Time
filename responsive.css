@@ -1,0 +1,1171 @@
+/* ==================================================
+   SERVITIME 1.0
+   Diseño adaptable y navegación móvil
+   ================================================== */
+
+/* 01. PANTALLAS GRANDES */
+
+@media screen and (min-width: 1600px) {
+
+    :root {
+        --sidebar-width: 280px;
+    }
+
+    .main-content {
+        padding: 36px;
+    }
+
+    .topbar {
+        padding-inline: 36px;
+    }
+
+    .stats-grid {
+        gap: 22px;
+    }
+
+    .dashboard-grid {
+        gap: 24px;
+    }
+
+    .card {
+        padding: 28px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 120px;
+    }
+}
+
+/* 02. COMPUTADORAS Y LAPTOPS */
+
+@media screen and (max-width: 1280px) {
+
+    :root {
+        --sidebar-width: 235px;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .topbar {
+        padding-inline: 24px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card > strong {
+        font-size: 24px;
+    }
+
+    .sidebar-brand {
+        padding-inline: 16px;
+    }
+
+    .dashboard-grid {
+        gap: 16px;
+    }
+
+    .calendar-day {
+        min-height: 85px;
+        padding: 7px;
+    }
+
+    .calendar-event {
+        font-size: 9px;
+    }
+
+    .gallery-grid {
+        gap: 14px;
+    }
+}
+
+/* 03. LAPTOPS COMPACTAS */
+
+@media screen and (max-width: 1100px) {
+
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding-inline: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .profile-info strong {
+        max-width: 100px;
+    }
+
+    .welcome-header h2 {
+        font-size: 27px;
+    }
+
+    .progress-card h2 {
+        font-size: 38px;
+    }
+}
+
+/* 04. TABLETS Y MENÚ DESPLEGABLE */
+
+@media screen and (max-width: 900px) {
+
+    :root {
+        --sidebar-width: 270px;
+        --topbar-height: 70px;
+    }
+
+    .main-layout {
+        margin-left: 0;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        width: min(var(--sidebar-width), 85vw);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    .sidebar-brand {
+        padding: 22px 18px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .topbar {
+        padding: 12px 24px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card > strong {
+        font-size: 22px;
+    }
+
+    .calendar-day {
+        min-height: 90px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .toast-container {
+        right: 20px;
+        bottom: 20px;
+    }
+}
+
+/* 05. TABLETS VERTICALES */
+
+@media screen and (max-width: 768px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding-inline: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-header h2 {
+        font-size: 26px;
+    }
+
+    .section-header h2 {
+        font-size: 23px;
+    }
+
+    .progress-card {
+        padding: 24px;
+    }
+
+    .calendar-day {
+        min-height: 80px;
+        padding: 6px;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .report-document {
+        padding: 24px;
+    }
+
+    .record-item,
+    .activity-item,
+    .notification-item {
+        padding: 14px;
+    }
+
+    .main-footer {
+        padding-inline: 20px;
+    }
+}
+
+/* 06. CELULARES */
+
+@media screen and (max-width: 600px) {
+
+    :root {
+        --topbar-height: 64px;
+        --radius-lg: 15px;
+        --radius-xl: 19px;
+    }
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    .main-layout {
+        min-height: 100dvh;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .view {
+        gap: 17px;
+    }
+
+    /* Barra superior */
+
+    .topbar {
+        min-height: var(--topbar-height);
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .topbar-left,
+    .topbar-actions {
+        gap: 7px;
+    }
+
+    .topbar-left {
+        flex: 1;
+    }
+
+    .topbar-left > div {
+        min-width: 0;
+    }
+
+    .topbar-left h1 {
+        overflow-wrap: anywhere;
+    }
+
+    .topbar-left p {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    .topbar-actions .icon-button,
+    .menu-toggle {
+        width: 35px;
+        height: 35px;
+        border-radius: 9px;
+    }
+
+    .topbar-actions [data-icon] svg,
+    .menu-toggle svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .profile-button {
+        padding: 0;
+    }
+
+    .avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    /* Navegación inferior */
+
+    .mobile-nav {
+        position: fixed;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: stretch;
+        inset: auto 0 0;
+        min-height: 65px;
+        padding: 5px 5px calc(5px + env(safe-area-inset-bottom, 0px));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -5px 25px rgba(0, 0, 0, .05);
+        z-index: 80;
+    }
+
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        min-height: 53px;
+        padding: 5px 2px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 550;
+    }
+
+    .mobile-nav-item [data-icon] svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .mobile-nav-item.active {
+        color: var(--primary);
+        background: var(--primary-soft);
+        font-weight: 700;
+    }
+
+    .mobile-nav-item:active {
+        background: var(--surface-alt);
+    }
+
+    /* Encabezados */
+
+    .welcome-header,
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+    }
+
+    .welcome-header h2 {
+        font-size: 25px;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+    }
+
+    .welcome-header p,
+    .section-header p {
+        font-size: 12px;
+    }
+
+    .welcome-header > .btn,
+    .section-header > .btn {
+        width: 100%;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+    }
+
+    /* Tarjetas */
+
+    .card {
+        padding: 16px;
+    }
+
+    .card-header {
+        gap: 8px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .card-header h3 {
+        font-size: 15px;
+    }
+
+    .dashboard-grid {
+        gap: 15px;
+    }
+
+    .stats-grid {
+        gap: 11px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        gap: 7px;
+    }
+
+    .stat-card > strong {
+        font-size: 24px;
+    }
+
+    .stat-card > span {
+        font-size: 11px;
+    }
+
+    .stat-icon {
+        width: 37px;
+        height: 37px;
+        border-radius: 10px;
+    }
+
+    .stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Progreso */
+
+    .progress-card {
+        padding: 20px;
+    }
+
+    .progress-card h2 {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .progress-card h2 small {
+        font-size: 18px;
+    }
+
+    .progress-percentage {
+        font-size: 19px;
+        padding: 8px 11px;
+    }
+
+    .progress-track {
+        height: 10px;
+    }
+
+    .progress-card p {
+        font-size: 11px;
+    }
+
+    /* Botones */
+
+    .btn {
+        min-height: 44px;
+        padding: 10px 14px;
+    }
+
+    .btn-sm,
+    .btn-text {
+        min-height: 34px;
+    }
+
+    .button-group > .btn {
+        flex: 1 1 auto;
+    }
+
+    .table-actions .icon-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* Formularios */
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions > .btn {
+        width: 100%;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px;
+        min-height: 45px;
+    }
+
+    label,
+    legend {
+        font-size: 12px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .filter-bar > *,
+    .filter-bar input[type="search"] {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .weekday-options {
+        gap: 7px;
+    }
+
+    .weekday-options label {
+        padding: 7px 9px;
+    }
+
+    /* Checador */
+
+    .clock-card {
+        padding: 24px 15px;
+        gap: 16px;
+    }
+
+    .timer-display {
+        font-size: 38px;
+        letter-spacing: -1px;
+    }
+
+    .timer-large {
+        font-size: clamp(42px, 12vw, 62px);
+        letter-spacing: -2px;
+    }
+
+    .clock-details {
+        gap: 7px;
+    }
+
+    .clock-details > div {
+        padding: 11px 5px;
+    }
+
+    .clock-details span {
+        font-size: 10px;
+    }
+
+    .clock-details strong {
+        font-size: 14px;
+    }
+
+    .clock-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .clock-actions .btn {
+        width: 100%;
+        font-size: 12px;
+        padding-inline: 8px;
+    }
+
+    #clockStart,
+    #clockStop {
+        grid-column: 1 / -1;
+    }
+
+    #clockPause,
+    #clockResume {
+        grid-column: 1 / -1;
+    }
+
+    #clockSaveActivity {
+        width: 100%;
+    }
+
+    /* Asistencias */
+
+    .data-table {
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        padding: 11px 9px;
+    }
+
+    .table-footer,
+    .pagination {
+        justify-content: center;
+    }
+
+    /* Bitácora y notificaciones */
+
+    .record-item,
+    .activity-item,
+    .notification-item {
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .record-icon,
+    .activity-icon,
+    .notification-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .record-content,
+    .activity-content,
+    .notification-content {
+        flex: 1 1 calc(100% - 50px);
+    }
+
+    .record-actions {
+        width: 100%;
+        justify-content: flex-end;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+    }
+
+    .record-meta,
+    .activity-meta,
+    .notification-meta {
+        font-size: 10px;
+    }
+
+    /* Calendario */
+
+    .calendar-toolbar {
+        gap: 6px;
+        margin-bottom: 15px;
+    }
+
+    .calendar-toolbar h3 {
+        font-size: 14px;
+    }
+
+    .calendar-toolbar .icon-button {
+        width: 33px;
+        height: 33px;
+    }
+
+    .calendar-toolbar .btn {
+        min-height: 33px;
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-weekday,
+    .calendar-day-name {
+        font-size: 9px;
+        padding: 7px 0;
+    }
+
+    .calendar-day {
+        min-height: 61px;
+        padding: 4px;
+        gap: 3px;
+        border-radius: 6px;
+    }
+
+    .calendar-day-number,
+    .day-number {
+        font-size: 11px;
+    }
+
+    .calendar-event {
+        font-size: 8px;
+        padding: 2px 3px;
+        line-height: 1.2;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+        padding-top: 15px;
+    }
+
+    .legend-item {
+        font-size: 10px;
+    }
+
+    /* Gráficas */
+
+    .chart-container {
+        min-height: 180px;
+    }
+
+    .bar-chart {
+        height: 190px;
+        gap: 6px;
+    }
+
+    .bar-column {
+        gap: 5px;
+    }
+
+    .bar-label,
+    .bar-value {
+        font-size: 10px;
+    }
+
+    .chart-bar {
+        width: 70%;
+    }
+
+    .chart-legend {
+        gap: 9px;
+    }
+
+    .projection-date {
+        font-size: 22px;
+    }
+
+    /* Evidencias */
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .evidence-body,
+    .gallery-body {
+        padding: 10px;
+    }
+
+    .evidence-body h3,
+    .evidence-body h4,
+    .gallery-body h3 {
+        font-size: 13px;
+    }
+
+    .evidence-body p,
+    .gallery-body p {
+        font-size: 11px;
+    }
+
+    .evidence-actions,
+    .gallery-actions {
+        padding: 9px;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .evidence-actions .icon-button,
+    .gallery-actions .icon-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .upload-area {
+        padding: 20px 12px;
+    }
+
+    /* Reportes */
+
+    #reportResult {
+        overflow-x: auto;
+    }
+
+    .report-document {
+        padding: 16px;
+    }
+
+    .report-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding-bottom: 15px;
+        margin-bottom: 18px;
+    }
+
+    .report-title {
+        font-size: 18px;
+    }
+
+    .report-info {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .report-document table {
+        font-size: 9px;
+        table-layout: fixed;
+    }
+
+    .report-document th,
+    .report-document td {
+        padding: 6px 4px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .signature-grid,
+    .report-signatures {
+        gap: 20px;
+        margin-top: 50px;
+    }
+
+    .signature-box,
+    .signature-line {
+        font-size: 10px;
+    }
+
+    /* Configuración */
+
+    .detail-list {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .detail-list dd {
+        margin-bottom: 10px;
+    }
+
+    .switch-row {
+        padding: 12px;
+    }
+
+    #view-respaldos .card > .btn {
+        width: 100%;
+    }
+
+    /* Alertas */
+
+    .alert {
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    .empty-state {
+        min-height: 140px;
+        padding: 22px 10px;
+    }
+
+    .empty-state p {
+        font-size: 12px;
+    }
+
+    /* Ventanas modales */
+
+    .modal {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 24px);
+        margin: auto;
+        border-radius: 15px;
+    }
+
+    .modal-header {
+        padding: 15px 17px;
+    }
+
+    .modal-header h2 {
+        font-size: 17px;
+    }
+
+    .modal-body {
+        padding: 17px;
+    }
+
+    .modal-footer {
+        padding: 13px 17px;
+    }
+
+    .modal-footer > .btn {
+        flex: 1 1 auto;
+    }
+
+    /* Notificaciones emergentes */
+
+    .toast-container {
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        right: 12px;
+        width: auto;
+    }
+
+    .toast {
+        padding: 13px;
+    }
+
+    /* Pie de página */
+
+    .main-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 3px;
+        padding: 16px;
+        font-size: 10px;
+    }
+}
+
+/* 07. CELULARES COMPACTOS */
+
+@media screen and (max-width: 380px) {
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding-inline: 10px;
+    }
+
+    .topbar-left,
+    .topbar-actions {
+        gap: 5px;
+    }
+
+    .topbar-actions .icon-button,
+    .menu-toggle {
+        width: 32px;
+        height: 32px;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .topbar-left h1 {
+        font-size: 17px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card > strong {
+        font-size: 21px;
+    }
+
+    .progress-card {
+        padding: 17px;
+    }
+
+    .progress-card h2 {
+        font-size: 30px;
+    }
+
+    .progress-percentage {
+        font-size: 16px;
+    }
+
+    .calendar-day {
+        min-height: 53px;
+        padding: 3px;
+    }
+
+    .calendar-event {
+        font-size: 7px;
+    }
+
+    .calendar-toolbar h3 {
+        font-size: 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-nav-item {
+        font-size: 9px;
+    }
+
+    .mobile-nav-item [data-icon] svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* 08. ORIENTACIÓN HORIZONTAL */
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+    .sidebar-brand {
+        padding-block: 12px;
+    }
+
+    .sidebar-nav {
+        padding-block: 5px;
+    }
+
+    .nav-label {
+        padding-top: 10px;
+    }
+
+    .sidebar-footer {
+        padding-block: 10px;
+    }
+
+    .modal {
+        max-height: calc(100dvh - 16px);
+    }
+
+    .modal-header,
+    .modal-footer {
+        padding-block: 10px;
+    }
+
+    .modal-body {
+        padding-block: 14px;
+    }
+
+    .app-loader {
+        gap: 10px;
+    }
+
+    .app-loader strong {
+        font-size: 23px;
+    }
+
+    .loader-spinner {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* 09. DISPOSITIVOS TÁCTILES */
+
+@media screen and (pointer: coarse) {
+
+    .nav-item {
+        min-height: 44px;
+    }
+
+    .icon-button {
+        touch-action: manipulation;
+    }
+
+    .btn,
+    .mobile-nav-item,
+    .calendar-day {
+        touch-action: manipulation;
+    }
+
+    .record-actions {
+        gap: 9px;
+    }
+
+    .toast-close {
+        min-width: 30px;
+        min-height: 30px;
+    }
+}
+
+/* 10. APLICACIÓN INSTALADA */
+
+@media screen and (display-mode: standalone) {
+
+    .topbar {
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    }
+
+    .sidebar {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    #installButton {
+        display: none !important;
+    }
+}
+
+/* 11. ÁREAS SEGURAS DEL DISPOSITIVO */
+
+@supports (padding: env(safe-area-inset-left)) {
+
+    @media screen and (max-width: 600px) {
+
+        .main-content {
+            padding-left: max(16px, env(safe-area-inset-left));
+            padding-right: max(16px, env(safe-area-inset-right));
+        }
+
+        .mobile-nav {
+            padding-left: max(5px, env(safe-area-inset-left));
+            padding-right: max(5px, env(safe-area-inset-right));
+        }
+    }
+}
+
+/* FIN DEL DISEÑO ADAPTABLE SERVITIME */

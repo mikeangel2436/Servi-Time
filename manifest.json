@@ -1,0 +1,38 @@
+{
+    "id": "./",
+    "name": "ServiTime - Control de Servicio Social",
+    "short_name": "ServiTime",
+    "description": "Control personal de servicio social. Registra asistencias, actividades, evidencias y el progreso de tus 480 horas.",
+    "lang": "es-MX",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
+    "orientation": "any",
+    "background_color": "#f1f5f9",
+    "theme_color": "#064e3b",
+    "categories": [
+        "education",
+        "productivity",
+        "utilities"
+    ],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "./icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

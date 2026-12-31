@@ -1,0 +1,72 @@
+# ==========================================
+# SERVITIME 1.0
+# Configuración de archivos ignorados
+# ==========================================
+
+# 01. Variables de entorno
+.env
+.env.*
+!.env.example
+
+# 02. Credenciales privadas
+serviceAccountKey.json
+*firebase-adminsdk*.json
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+
+# 03. Respaldos personales
+ServiTime_Respaldo*.json
+ServiTime_PreRestauracion*.json
+backups/
+respaldos/
+exports/
+
+# 04. Evidencias y documentos personales
+evidencias/
+documentos/
+datos-personales/
+*.pdf
+*.csv
+*.xlsx
+
+# 05. Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# 06. Dependencias
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 07. Editores de código
+.vscode/
+.idea/
+*.code-workspace
+
+# 08. Archivos temporales
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+*.old
+
+# 09. Sistemas operativos
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 10. Archivos comprimidos
+*.zip
+*.rar
+*.7z
+
+# FIN DE GITIGNORE SERVITIME

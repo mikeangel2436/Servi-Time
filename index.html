@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="description"
+          content="ServiTime, control personal de servicio social.">
+    <meta name="color-scheme" content="light dark">
+
+    <title>ServiTime | Servicio Social</title>
+
+    <link rel="icon" href="./favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./responsive.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#contenido">
+        Saltar al contenido
+    </a>
+
+    <div class="app-layout" id="app">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <circle cx="23" cy="23" r="18"
+                                stroke="currentColor"
+                                stroke-width="3"/>
+                        <path d="M23 12V23L31 28"
+                              stroke="currentColor"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+                        <path d="M28 35L34 41L45 27"
+                              stroke="currentColor"
+                              stroke-width="4"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <strong>Servi<span>Time</span></strong>
+                    <small>Servicio social</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menú principal">
+
+                <span class="nav-label">GENERAL</span>
+
+                <button class="nav-item active"
+                        data-view="inicio" aria-current="page">
+                    <span data-icon="house"></span>
+                    <span>Inicio</span>
+                </button>
+
+                <button class="nav-item" data-view="checador">
+                    <span data-icon="clock"></span>
+                    <span>Checador</span>
+                </button>
+
+                <button class="nav-item" data-view="asistencias">
+                    <span data-icon="clipboard-list"></span>
+                    <span>Asistencias</span>
+                </button>
+
+                <button class="nav-item" data-view="bitacora">
+                    <span data-icon="book-open"></span>
+                    <span>Bitácora</span>
+                </button>
+
+                <button class="nav-item" data-view="calendario">
+                    <span data-icon="calendar-days"></span>
+                    <span>Calendario</span>
+                </button>
+
+                <span class="nav-label">INFORMACIÓN</span>
+
+                <button class="nav-item" data-view="institucion">
+                    <span data-icon="building-2"></span>
+                    <span>Institución</span>
+                </button>
+
+                <button class="nav-item" data-view="expediente">
+                    <span data-icon="user-round"></span>
+                    <span>Mi expediente</span>
+                </button>
+
+                <button class="nav-item" data-view="evidencias">
+                    <span data-icon="camera"></span>
+                    <span>Evidencias</span>
+                </button>
+
+                <span class="nav-label">SEGUIMIENTO</span>
+
+                <button class="nav-item" data-view="estadisticas">
+                    <span data-icon="chart-no-axes-column"></span>
+                    <span>Estadísticas</span>
+                </button>
+
+                <button class="nav-item" data-view="reportes">
+                    <span data-icon="file-text"></span>
+                    <span>Reportes</span>
+                </button>
+
+                <button class="nav-item" data-view="notificaciones">
+                    <span data-icon="bell"></span>
+                    <span>Notificaciones</span>
+                    <span id="navNotificationCount"
+                          class="nav-count" hidden>0</span>
+                </button>
+
+                <span class="nav-label">SISTEMA</span>
+
+                <button class="nav-item" data-view="configuracion">
+                    <span data-icon="settings"></span>
+                    <span>Configuración</span>
+                </button>
+
+                <button class="nav-item" data-view="respaldos">
+                    <span data-icon="database-backup"></span>
+                    <span>Respaldos</span>
+                </button>
+
+            </nav>
+
+            <footer class="sidebar-footer">
+                <span class="status-dot" id="connectionDot"></span>
+                <span id="connectionStatus">Conectando</span>
+                <small>v1.0</small>
+            </footer>
+
+        </aside>
+
+        <button class="sidebar-overlay"
+                id="sidebarOverlay"
+                aria-label="Cerrar menú"
+                hidden>
+        </button>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="main-layout">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button class="icon-button menu-toggle"
+                            id="menuToggle"
+                            aria-label="Abrir menú"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+                        <span data-icon="menu"></span>
+                    </button>
+
+                    <div>
+                        <h1 id="pageTitle">Inicio</h1>
+                        <p id="currentDate"></p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button"
+                            id="installButton"
+                            aria-label="Instalar ServiTime"
+                            hidden>
+                        <span data-icon="download"></span>
+                    </button>
+
+                    <button class="icon-button"
+                            id="themeToggle"
+                            aria-label="Cambiar apariencia">
+                        <span data-icon="moon"></span>
+                    </button>
+
+                    <button class="icon-button notification-button"
+                            id="notificationButton"
+                            aria-label="Notificaciones">
+                        <span data-icon="bell"></span>
+                        <span class="notification-dot"
+                              id="notificationDot" hidden></span>
+                    </button>
+
+                    <button class="profile-button"
+                            data-view="expediente"
+                            aria-label="Mi expediente">
+                        <span class="avatar" id="profileAvatar">
+                            M
+                        </span>
+                        <span class="profile-info">
+                            <strong id="profileName">Miguel</strong>
+                            <small>Estudiante</small>
+                        </span>
+                    </button>
+
+                </div>
+            </header>
+
+            <main class="main-content" id="contenido" tabindex="-1">
+
+                <!-- INICIO -->
+                <section class="view active" id="view-inicio">
+
+                    <div class="welcome-header">
+                        <div>
+                            <span class="eyebrow">
+                                MI SERVICIO SOCIAL
+                            </span>
+                            <h2 id="welcomeName">Hola, Miguel</h2>
+                            <p id="welcomeInstitution">
+                                Institución por definir
+                            </p>
+                        </div>
+
+                        <button class="btn btn-primary"
+                                data-view="checador">
+                            <span data-icon="clock"></span>
+                            Ir al checador
+                        </button>
+                    </div>
+
+                    <article class="progress-card">
+
+                        <div class="progress-card-header">
+                            <div>
+                                <span>Progreso general</span>
+                                <h2>
+                                    <span id="homeApprovedHours">0</span>
+                                    <small>/ 480 h</small>
+                                </h2>
+                            </div>
+                            <span class="progress-percentage"
+                                  id="homePercentage">0%</span>
+                        </div>
+
+                        <div class="progress-track"
+                             id="homeProgress"
+                             role="progressbar"
+                             aria-label="Horas acreditadas"
+                             aria-valuemin="0"
+                             aria-valuemax="480"
+                             aria-valuenow="0">
+                            <div class="progress-fill"
+                                 id="homeProgressFill"></div>
+                        </div>
+
+                        <p>Cada hora cuenta, cada servicio transforma.</p>
+
+                    </article>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-icon green">
+                                <span data-icon="clock"></span>
+                            </div>
+                            <span>Horas registradas</span>
+                            <strong id="homeRegisteredHours">0 h</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-icon orange">
+                                <span data-icon="hourglass"></span>
+                            </div>
+                            <span>Horas restantes</span>
+                            <strong id="homeRemainingHours">480 h</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-icon blue">
+                                <span data-icon="badge-check"></span>
+                            </div>
+                            <span>Horas acreditadas</span>
+                            <strong id="homeValidatedHours">0 h</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-icon purple">
+                                <span data-icon="calendar-check"></span>
+                            </div>
+                            <span>Asistencias</span>
+                            <strong id="homeAttendanceCount">0</strong>
+                        </article>
+
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <article class="card">
+                            <div class="card-header">
+                                <h3>Jornada actual</h3>
+                                <span class="status-badge"
+                                      id="homeSessionStatus">
+                                    Sin jornada activa
+                                </span>
+                            </div>
+
+                            <div class="timer-display" id="homeTimer">
+                                00:00:00
+                            </div>
+
+                            <div class="button-group">
+                                <button class="btn btn-primary"
+                                        id="homeStartButton">
+                                    <span data-icon="log-in"></span>
+                                    Registrar entrada
+                                </button>
+
+                                <button class="btn btn-secondary"
+                                        data-view="checador">
+                                    Ver jornada
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <h3>Resumen semanal</h3>
+                                <span data-icon="chart-no-axes-column"></span>
+                            </div>
+                            <div id="homeWeeklyChart" class="chart-container"></div>
+                        </article>
+
+                    </div>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h3>Actividad reciente</h3>
+                            <button class="btn btn-text"
+                                    data-view="asistencias">
+                                Ver todas
+                            </button>
+                        </div>
+                        <div id="homeRecentActivity"></div>
+                    </article>
+
+                </section>
+
+                <!-- CHECADOR -->
+                <section class="view" id="view-checador" hidden>
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Control de asistencia</h2>
+                            <p>Registra el tiempo de tu servicio social.</p>
+                        </div>
+                    </div>
+
+                    <article class="card clock-card">
+
+                        <span class="status-badge" id="clockStatus">
+                            Sin jornada activa
+                        </span>
+
+                        <div class="timer-display timer-large"
+                             id="clockTimer">
+                            00:00:00
+                        </div>
+
+                        <p>Tiempo efectivo de servicio</p>
+
+                        <div class="clock-details">
+                            <div>
+                                <span>Entrada</span>
+                                <strong id="clockEntry">—</strong>
+                            </div>
+                            <div>
+                                <span>Descansos</span>
+                                <strong id="clockBreak">00:00:00</strong>
+                            </div>
+                            <div>
+                                <span>Salida</span>
+                                <strong id="clockExit">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="button-group clock-actions">
+
+                            <button class="btn btn-primary"
+                                    id="clockStart">
+                                <span data-icon="log-in"></span>
+                                Registrar entrada
+                            </button>
+
+                            <button class="btn btn-warning"
+                                    id="clockPause" disabled>
+                                <span data-icon="pause"></span>
+                                Iniciar descanso
+                            </button>
+
+                            <button class="btn btn-primary"
+                                    id="clockResume" hidden>
+                                <span data-icon="play"></span>
+                                Reanudar
+                            </button>
+
+                            <button class="btn btn-danger"
+                                    id="clockStop" disabled>
+                                <span data-icon="log-out"></span>
+                                Registrar salida
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h3>Actividades de la jornada</h3>
+                        </div>
+
+                        <label for="clockActivity">
+                            Describe tus actividades
+                        </label>
+
+                        <textarea id="clockActivity"
+                                  rows="5"
+                                  maxlength="5000"></textarea>
+
+                        <button class="btn btn-secondary"
+                                id="clockSaveActivity">
+                            Guardar descripción
+                        </button>
+                    </article>
+
+                </section>
+
+                <!-- ASISTENCIAS -->
+                <section class="view" id="view-asistencias" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Asistencias</h2>
+                            <p>Consulta y administra tus jornadas.</p>
+                        </div>
+                        <button class="btn btn-primary"
+                                id="attendanceAdd">
+                            <span data-icon="plus"></span>
+                            Registro manual
+                        </button>
+                    </div>
+                    <div id="attendanceSummary" class="stats-grid"></div>
+                    <article class="card">
+                        <div class="filter-bar">
+                            <input type="search" id="attendanceSearch"
+                                   placeholder="Buscar asistencia"
+                                   aria-label="Buscar asistencia">
+                            <input type="month" id="attendanceMonth"
+                                   aria-label="Filtrar por mes">
+                            <select id="attendanceStatus"
+                                    aria-label="Estado de asistencia">
+                                <option value="all">Todos los estados</option>
+                                <option value="pending">Pendientes</option>
+                                <option value="approved">Acreditadas</option>
+                                <option value="rejected">No acreditadas</option>
+                            </select>
+                        </div>
+                        <div id="attendanceTable" class="table-wrapper"></div>
+                    </article>
+                </section>
+
+                <!-- BITÁCORA -->
+                <section class="view" id="view-bitacora" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Bitácora de actividades</h2>
+                            <p>Documenta tu trabajo y aprendizaje.</p>
+                        </div>
+                        <button class="btn btn-primary" id="logAdd">
+                            <span data-icon="plus"></span>
+                            Nueva actividad
+                        </button>
+                    </div>
+                    <article class="card">
+                        <div class="filter-bar">
+                            <input type="search" id="logSearch"
+                                   placeholder="Buscar actividad"
+                                   aria-label="Buscar actividad">
+                            <input type="month" id="logMonth"
+                                   aria-label="Mes de actividades">
+                        </div>
+                        <div id="logList" class="record-list"></div>
+                    </article>
+                </section>
+
+                <!-- CALENDARIO -->
+                <section class="view" id="view-calendario" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Calendario</h2>
+                            <p>Organiza tus días de servicio.</p>
+                        </div>
+                        <button class="btn btn-primary" id="calendarAdd">
+                            <span data-icon="plus"></span>
+                            Agregar evento
+                        </button>
+                    </div>
+                    <article class="card">
+                        <div class="calendar-toolbar">
+                            <button class="icon-button" id="calendarPrev"
+                                    aria-label="Mes anterior">
+                                <span data-icon="chevron-left"></span>
+                            </button>
+                            <h3 id="calendarTitle"></h3>
+                            <button class="icon-button" id="calendarNext"
+                                    aria-label="Mes siguiente">
+                                <span data-icon="chevron-right"></span>
+                            </button>
+                            <button class="btn btn-secondary"
+                                    id="calendarToday">Hoy</button>
+                        </div>
+                        <div id="calendarGrid" class="calendar-grid"></div>
+                        <div id="calendarLegend" class="calendar-legend"></div>
+                    </article>
+                    <article class="card" id="calendarDetails"></article>
+                </section>
+
+                <!-- INSTITUCIÓN -->
+                <section class="view" id="view-institucion" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Institución receptora</h2>
+                            <p>Datos del lugar donde realizas tu servicio.</p>
+                        </div>
+                    </div>
+                    <article class="card">
+                        <form id="institutionForm" class="form-grid">
+
+                            <div class="field full-width">
+                                <label for="institutionName">Institución</label>
+                                <input id="institutionName"
+                                       name="nombre" maxlength="200">
+                            </div>
+
+                            <div class="field">
+                                <label for="institutionArea">Área o departamento</label>
+                                <input id="institutionArea"
+                                       name="area" maxlength="150">
+                            </div>
+
+                            <div class="field">
+                                <label for="institutionProgram">Programa</label>
+                                <input id="institutionProgram"
+                                       name="programa" maxlength="200">
+                            </div>
+
+                            <div class="field full-width">
+                                <label for="institutionAddress">Domicilio</label>
+                                <textarea id="institutionAddress"
+                                          name="domicilio" rows="3"></textarea>
+                            </div>
+
+                            <div class="field">
+                                <label for="institutionManager">Responsable</label>
+                                <input id="institutionManager"
+                                       name="responsable">
+                            </div>
+
+                            <div class="field">
+                                <label for="institutionPosition">Cargo</label>
+                                <input id="institutionPosition" name="cargo">
+                            </div>
+
+                            <div class="field">
+                                <label for="institutionPhone">Teléfono</label>
+                                <input type="tel" id="institutionPhone"
+                                       name="telefono">
+                            </div>
+
+                            <div class="field">
+                                <label for="institutionEmail">Correo de contacto</label>
+                                <input type="email" id="institutionEmail"
+                                       name="correo">
+                            </div>
+
+                            <div class="field full-width">
+                                <label for="institutionNotes">Observaciones</label>
+                                <textarea id="institutionNotes"
+                                          name="observaciones" rows="4"></textarea>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar institución
+                                </button>
+                            </div>
+
+                        </form>
+                    </article>
+                </section>
+
+                <!-- EXPEDIENTE -->
+                <section class="view" id="view-expediente" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Mi expediente</h2>
+                            <p>Información personal y académica.</p>
+                        </div>
+                    </div>
+
+                    <article class="card">
+                        <form id="profileForm" class="form-grid">
+
+                            <div class="field full-width">
+                                <label for="studentName">Nombre completo</label>
+                                <input id="studentName" name="nombre" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="studentId">Matrícula</label>
+                                <input id="studentId" name="matricula">
+                            </div>
+
+                            <div class="field">
+                                <label for="studentGroup">Grupo</label>
+                                <input id="studentGroup" name="grupo">
+                            </div>
+
+                            <div class="field full-width">
+                                <label for="studentSchool">Plantel</label>
+                                <input id="studentSchool" name="plantel">
+                            </div>
+
+                            <div class="field">
+                                <label for="studentCareer">Especialidad</label>
+                                <input id="studentCareer" name="especialidad">
+                            </div>
+
+                            <div class="field">
+                                <label for="studentSemester">Semestre</label>
+                                <select id="studentSemester" name="semestre">
+                                    <option value="">Seleccionar</option>
+                                    <option value="1">Primero</option>
+                                    <option value="2">Segundo</option>
+                                    <option value="3">Tercero</option>
+                                    <option value="4">Cuarto</option>
+                                    <option value="5">Quinto</option>
+                                    <option value="6">Sexto</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="serviceStart">Inicio del servicio</label>
+                                <input type="date" id="serviceStart"
+                                       name="fechaInicio">
+                            </div>
+
+                            <div class="field">
+                                <label for="serviceEnd">Fecha límite</label>
+                                <input type="date" id="serviceEnd"
+                                       name="fechaLimite">
+                            </div>
+
+                            <div class="field">
+                                <label for="serviceGoal">Horas requeridas</label>
+                                <input type="number" id="serviceGoal"
+                                       value="480" readonly>
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar expediente
+                                </button>
+                            </div>
+
+                        </form>
+                    </article>
+                </section>
+
+                <!-- ESTADÍSTICAS -->
+                <section class="view" id="view-estadisticas" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Estadísticas</h2>
+                            <p>Analiza tu rendimiento y avance.</p>
+                        </div>
+                        <select id="statsPeriod" aria-label="Periodo">
+                            <option value="week">Esta semana</option>
+                            <option value="month">Este mes</option>
+                            <option value="all">Todo el servicio</option>
+                        </select>
+                    </div>
+                    <div id="statsSummary" class="stats-grid"></div>
+                    <div class="dashboard-grid">
+                        <article class="card">
+                            <h3>Horas por periodo</h3>
+                            <div id="statsHoursChart" class="chart-container"></div>
+                        </article>
+                        <article class="card">
+                            <h3>Distribución de horas</h3>
+                            <div id="statsDistribution" class="chart-container"></div>
+                        </article>
+                    </div>
+                    <article class="card">
+                        <h3>Proyección de finalización</h3>
+                        <div id="statsProjection"></div>
+                    </article>
+                </section>
+
+                <!-- REPORTES -->
+                <section class="view" id="view-reportes" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Reportes</h2>
+                            <p>Genera documentos de tu servicio social.</p>
+                        </div>
+                    </div>
+
+                    <article class="card">
+                        <form id="reportForm" class="form-grid">
+
+                            <div class="field full-width">
+                                <label for="reportType">Tipo de reporte</label>
+                                <select id="reportType" name="tipo">
+                                    <option value="attendance">Asistencias</option>
+                                    <option value="activities">Actividades</option>
+                                    <option value="summary">Resumen general</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="reportFrom">Desde</label>
+                                <input type="date" id="reportFrom" name="desde">
+                            </div>
+
+                            <div class="field">
+                                <label for="reportTo">Hasta</label>
+                                <input type="date" id="reportTo" name="hasta">
+                            </div>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    Generar reporte
+                                </button>
+                            </div>
+
+                        </form>
+                    </article>
+
+                    <article class="card" id="reportResult" hidden>
+                        <div class="card-header no-print">
+                            <h3>Vista previa</h3>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" id="reportCSV">
+                                    Exportar CSV
+                                </button>
+                                <button class="btn btn-primary" id="reportPrint">
+                                    Imprimir / PDF
+                                </button>
+                            </div>
+                        </div>
+                        <div id="reportPreview" class="report-document"></div>
+                    </article>
+                </section>
+
+                <!-- EVIDENCIAS -->
+                <section class="view" id="view-evidencias" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Evidencias</h2>
+                            <p>Archivo fotográfico de tus actividades.</p>
+                        </div>
+                        <button class="btn btn-primary" id="evidenceAdd">
+                            <span data-icon="camera"></span>
+                            Agregar evidencia
+                        </button>
+                    </div>
+                    <div class="alert alert-info">
+                        Las fotografías se guardan en este dispositivo.
+                        Inclúyelas en tus respaldos.
+                    </div>
+                    <article class="card">
+                        <div class="filter-bar">
+                            <input type="search" id="evidenceSearch"
+                                   placeholder="Buscar evidencia"
+                                   aria-label="Buscar evidencia">
+                            <input type="month" id="evidenceMonth"
+                                   aria-label="Mes de evidencias">
+                        </div>
+                        <div id="evidenceGallery" class="gallery-grid"></div>
+                    </article>
+                </section>
+
+                <!-- NOTIFICACIONES -->
+                <section class="view" id="view-notificaciones" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Notificaciones</h2>
+                            <p>Recordatorios y avisos de tu servicio.</p>
+                        </div>
+                        <button class="btn btn-secondary"
+                                id="notificationsReadAll">
+                            Marcar todas como leídas
+                        </button>
+                    </div>
+                    <article class="card">
+                        <div id="notificationList" class="record-list"></div>
+                    </article>
+                </section>
+
+                <!-- CONFIGURACIÓN -->
+                <section class="view" id="view-configuracion" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Configuración</h2>
+                            <p>Personaliza tu experiencia.</p>
+                        </div>
+                    </div>
+
+                    <article class="card">
+                        <form id="settingsForm" class="form-grid">
+
+                            <h3 class="full-width">Apariencia</h3>
+
+                            <div class="field full-width">
+                                <label for="settingsTheme">Tema</label>
+                                <select id="settingsTheme" name="tema">
+                                    <option value="light">Claro</option>
+                                    <option value="dark">Oscuro</option>
+                                    <option value="system">Automático</option>
+                                </select>
+                            </div>
+
+                            <h3 class="full-width">Horario de servicio</h3>
+
+                            <div class="field">
+                                <label for="settingsEntry">Hora habitual de entrada</label>
+                                <input type="time" id="settingsEntry"
+                                       name="horaEntrada">
+                            </div>
+
+                            <div class="field">
+                                <label for="settingsExit">Hora habitual de salida</label>
+                                <input type="time" id="settingsExit"
+                                       name="horaSalida">
+                            </div>
+
+                            <fieldset class="full-width">
+                                <legend>Días habituales de servicio</legend>
+                                <div class="weekday-options">
+                                    <label><input type="checkbox" name="dias" value="1"> Lun</label>
+                                    <label><input type="checkbox" name="dias" value="2"> Mar</label>
+                                    <label><input type="checkbox" name="dias" value="3"> Mié</label>
+                                    <label><input type="checkbox" name="dias" value="4"> Jue</label>
+                                    <label><input type="checkbox" name="dias" value="5"> Vie</label>
+                                    <label><input type="checkbox" name="dias" value="6"> Sáb</label>
+                                    <label><input type="checkbox" name="dias" value="0"> Dom</label>
+                                </div>
+                            </fieldset>
+
+                            <h3 class="full-width">Recordatorios internos</h3>
+
+                            <label class="switch-row full-width">
+                                <span>Recordar registrar asistencia</span>
+                                <input type="checkbox" name="recordatorios"
+                                       id="settingsReminders">
+                            </label>
+
+                            <div class="form-actions full-width">
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar configuración
+                                </button>
+                            </div>
+
+                        </form>
+                    </article>
+
+                    <article class="card">
+                        <h3>Información del sistema</h3>
+                        <dl class="detail-list">
+                            <dt>Aplicación</dt>
+                            <dd>ServiTime 1.0</dd>
+                            <dt>Almacenamiento</dt>
+                            <dd>Firebase e IndexedDB</dd>
+                            <dt>Identidad anónima</dt>
+                            <dd id="settingsUid">—</dd>
+                        </dl>
+                    </article>
+                </section>
+
+                <!-- RESPALDOS -->
+                <section class="view" id="view-respaldos" hidden>
+                    <div class="section-header">
+                        <div>
+                            <h2>Respaldos</h2>
+                            <p>Protege y recupera tu información.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <article class="card">
+                            <div class="feature-icon">
+                                <span data-icon="download"></span>
+                            </div>
+                            <h3>Exportar respaldo</h3>
+                            <p>Guarda una copia de tus registros y fotografías.</p>
+                            <button class="btn btn-primary" id="backupExport">
+                                Descargar respaldo
+                            </button>
+                        </article>
+
+                        <article class="card">
+                            <div class="feature-icon">
+                                <span data-icon="upload"></span>
+                            </div>
+                            <h3>Restaurar respaldo</h3>
+                            <p>Recupera tus datos desde un archivo de ServiTime.</p>
+                            <input type="file" id="backupFile"
+                                   accept=".json,application/json" hidden>
+                            <button class="btn btn-secondary" id="backupImport">
+                                Seleccionar archivo
+                            </button>
+                        </article>
+
+                    </div>
+
+                    <div class="alert alert-warning">
+                        Conserva tus respaldos en un lugar privado.
+                        Si eliminas los datos del navegador, podrías perder
+                        el acceso a tu identidad anónima y tus fotografías.
+                    </div>
+
+                    <article class="card">
+                        <h3>Último respaldo</h3>
+                        <p id="backupLastDate">No se han generado respaldos.</p>
+                    </article>
+
+                </section>
+
+            </main>
+
+            <footer class="main-footer">
+                <span>ServiTime &copy; 2026</span>
+                <span>Cada hora cuenta, cada servicio transforma.</span>
+            </footer>
+
+        </div>
+
+        <!-- NAVEGACIÓN MÓVIL -->
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+            <button class="mobile-nav-item active" data-view="inicio">
+                <span data-icon="house"></span>
+                <span>Inicio</span>
+            </button>
+            <button class="mobile-nav-item" data-view="checador">
+                <span data-icon="clock"></span>
+                <span>Checador</span>
+            </button>
+            <button class="mobile-nav-item" data-view="asistencias">
+                <span data-icon="clipboard-list"></span>
+                <span>Registros</span>
+            </button>
+            <button class="mobile-nav-item" data-view="calendario">
+                <span data-icon="calendar-days"></span>
+                <span>Calendario</span>
+            </button>
+            <button class="mobile-nav-item" id="mobileMore">
+                <span data-icon="menu"></span>
+                <span>Más</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- VENTANA MODAL GENERAL -->
+    <dialog id="appModal" class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <button class="icon-button" id="modalClose"
+                    aria-label="Cerrar ventana">
+                <span data-icon="x"></span>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+    </dialog>
+
+    <!-- CONFIRMACIONES -->
+    <dialog id="confirmModal" class="modal modal-small">
+        <div class="modal-header">
+            <h2 id="confirmTitle">Confirmar acción</h2>
+        </div>
+        <div class="modal-body">
+            <p id="confirmMessage"></p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="confirmCancel">
+                Cancelar
+            </button>
+            <button class="btn btn-danger" id="confirmAccept">
+                Confirmar
+            </button>
+        </div>
+    </dialog>
+
+    <!-- NOTIFICACIONES EMERGENTES -->
+    <div id="toastContainer"
+         class="toast-container"
+         aria-live="polite"
+         aria-atomic="false"></div>
+
+    <!-- CARGA DEL SISTEMA -->
+    <div id="appLoader" class="app-loader" role="status">
+        <div class="loader-spinner"></div>
+        <strong>ServiTime</strong>
+        <p id="loaderMessage">Conectando con tu espacio personal…</p>
+        <button class="btn btn-secondary"
+                id="loaderRetry" hidden>
+            Reintentar conexión
+        </button>
+    </div>
+
+    <noscript>
+        ServiTime necesita JavaScript habilitado para funcionar.
+    </noscript>
+
+    <script type="module" src="./app.js"></script>
+
+</body>
+</html>
